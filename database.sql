@@ -1,0 +1,33 @@
+-- Library Management System schema
+
+CREATE DATABASE IF NOT EXISTS manage;
+USE manage;
+
+-- User table
+CREATE TABLE IF NOT EXISTS user (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  role ENUM('admin','borrower') NOT NULL,
+  password VARCHAR(255) NOT NULL
+);
+
+-- Books table
+CREATE TABLE IF NOT EXISTS books (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(255) NOT NULL,
+  author VARCHAR(255) NOT NULL,
+  nameuser VARCHAR(255) NOT NULL
+);
+
+-- Reviews table
+CREATE TABLE IF NOT EXISTS reviews (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  bookId INT NOT NULL,
+  reviewText LONGTEXT NOT NULL,
+  rating INT NOT NULL,
+  borrowerName VARCHAR(255) NOT NULL,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (bookId) REFERENCES books(id) ON DELETE CASCADE
+);
+
